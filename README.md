@@ -1,54 +1,58 @@
-# React + TypeScript + Vite
+# Photo Social - Full Stack App
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A mini social media application focused on photo sharing and messaging.
 
-Currently, two official plugins are available:
+## Tech Stack
+- Frontend: React + Vite, Tailwind CSS, Zustand, React Query, Framer Motion
+- Backend: Node.js, Express.js, MongoDB + Mongoose, Socket.IO, Cloudinary
+- Auth: JWT + bcrypt, optional 2FA (TOTP)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default tseslint.config({
-  extends: [
-    // Remove ...tseslint.configs.recommended and replace with this
-    ...tseslint.configs.recommendedTypeChecked,
-    // Alternatively, use this for stricter rules
-    ...tseslint.configs.strictTypeChecked,
-    // Optionally, add this for stylistic rules
-    ...tseslint.configs.stylisticTypeChecked,
-  ],
-  languageOptions: {
-    // other options...
-    parserOptions: {
-      project: ['./tsconfig.node.json', './tsconfig.app.json'],
-      tsconfigRootDir: import.meta.dirname,
-    },
-  },
-})
+## Monorepo Structure
+```
+backend/
+frontend/
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Prerequisites
+- Node.js 18+
+- MongoDB 6+
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Setup
+1. Backend
+   - Copy `backend/.env.example` to `backend/.env` and fill values
+   - Install deps and start:
+     ```bash
+     cd backend
+     npm install
+     npm run dev
+     ```
+   - API base: `http://localhost:4000/api`
 
-export default tseslint.config({
-  plugins: {
-    // Add the react-x and react-dom plugins
-    'react-x': reactX,
-    'react-dom': reactDom,
-  },
-  rules: {
-    // other rules...
-    // Enable its recommended typescript rules
-    ...reactX.configs['recommended-typescript'].rules,
-    ...reactDom.configs.recommended.rules,
-  },
-})
-```
+2. Frontend
+   - Copy `frontend/.env.example` to `frontend/.env`
+   - Install deps and start:
+     ```bash
+     cd frontend
+     npm install
+     npm run dev
+     ```
+   - App URL: `http://localhost:5173`
+
+## Deployment
+- Backend: Render
+  - Build command: `npm install`
+  - Start command: `node src/server.js`
+  - Add environment variables from `.env`
+- Frontend: Netlify or Vercel
+  - Build command: `npm run build`
+  - Publish directory: `dist`
+  - Env: `VITE_API_BASE_URL` and `VITE_SOCKET_URL`
+
+## API Overview
+- Auth: `POST /auth/register`, `POST /auth/login`, `GET /auth/me`
+- Users: `GET /users/:id`, `PUT /users/:id`, `POST /users/:id/follow`
+- Posts: `POST /posts`, `GET /posts/feed`, `GET /posts/explore`, `POST /posts/:id/like`, `POST /posts/:id/comment`, `POST /posts/:id/react`, `DELETE /posts/:id`
+- Stories: `POST /stories`, `GET /stories`, `POST /stories/:id/view`
+- Messages: `POST /messages`, `GET /messages/:chatId`
+
+Extras included: 2FA, follow requests for private accounts, poll voting, basic notifications infra (socket events for DMs), blocking and reporting users.
